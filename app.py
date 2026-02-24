@@ -2,25 +2,17 @@ from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
-# Sample Hello
-@app.route('/hello', methods=['GET'])
-def hello():
-    return jsonify({"message":"Hi"})
+team = []
 
-# simple in-memory list
-items = []
+@app.route('/team', methods = ['GET'])
+def get_team():
+    return jsonify(team)
 
-# GET all items
-@app.route('/items', methods=['GET'])
-def get_items():
-    return jsonify(items)
-
-# POST new item
-@app.route('/items', methods=['POST'])
-def add_item():
-    data = request.get_json()
-    items.append(data)
-    return jsonify({"message": "Item added"}), 201
+@app.route('/team',methods = ['POST'])
+def post_team():
+    team_data = request.get_json()
+    team.append(team_data)
+    return jsonify({"message":"Team Member added"}), 201
 
 if __name__ == '__main__':
     app.run(debug=True)
